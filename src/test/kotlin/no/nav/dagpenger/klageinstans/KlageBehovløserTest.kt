@@ -38,7 +38,6 @@ class KlageBehovløserTest {
                     land = "NO",
                 ),
         )
-    val kommentar = "kult"
 
     @Test
     fun `Skal løse behov dersom filter matcher`() {
@@ -53,7 +52,6 @@ class KlageBehovløserTest {
                         behandlendeEnhet = behandlendeEnhet,
                         hjemler = hjemler,
                         opprettet = nå.toLocalDate(),
-                        kommentar = kommentar,
                         tilknyttedeJournalposter = tilknyttedeJournalposter,
                     )
                 } returns Result.success(HttpStatusCode.OK)
@@ -86,7 +84,6 @@ class KlageBehovløserTest {
                     }
                 ],
                 "opprettet": "$nå",
-                "kommentar": "$kommentar",
                 "@løsning": {
                     "OversendelseKlageinstans": "OK"
                 }
@@ -189,7 +186,6 @@ class KlageBehovløserTest {
                     }
                 ],
                 "opprettet": "$når",
-                "kommentar": "$kommentar",
                 "prosessfullmektigNavn": null,
                 "prosessfullmektigAdresselinje1": null,
                 "prosessfullmektigAdresselinje2": null,

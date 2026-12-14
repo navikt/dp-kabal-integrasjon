@@ -39,7 +39,6 @@ internal class KlageBehovløser(
             }
             validate {
                 it.interestedIn(
-                    "kommentar",
                     "tilknyttedeJournalposter",
                     "prosessfullmektigNavn",
                     "prosessfullmektigIdent",
@@ -87,7 +86,6 @@ internal class KlageBehovløser(
                         )
                     }
                 } ?: emptyList()
-            val kommentar = packet["kommentar"].takeIf(JsonNode::isString)?.stringValue()
             val prosessfullmektigNavn = packet["prosessfullmektigNavn"].takeIf(JsonNode::isString)?.stringValue()
             val prosessfullmektigIdent = packet["prosessfullmektigIdent"].takeIf(JsonNode::isString)?.stringValue()
             val prosessfullmektigAdresselinje1 =
@@ -135,7 +133,6 @@ internal class KlageBehovløser(
                     tilknyttedeJournalposter = tilknyttedeJournalposter,
                     prosessFullmektig = prosessFullmektig,
                     opprettet = opprettet.toLocalDate(),
-                    kommentar = kommentar,
                 )
             }.also { resultat ->
                 when (resultat.isSuccess) {

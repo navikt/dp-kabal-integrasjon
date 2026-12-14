@@ -40,7 +40,6 @@ class KlageHttpKlient(
         fagsakId: String,
         behandlendeEnhet: String,
         hjemler: List<String>,
-        kommentar: String? = null,
         tilknyttedeJournalposter: List<Journalposter> = emptyList(),
         prosessFullmektig: ProsessFullmektig? = null,
     ): Result<HttpStatusCode> {
@@ -65,7 +64,6 @@ class KlageHttpKlient(
                 tilknyttedeJournalposter = tilknyttedeJournalposter,
                 hjemler = hjemler,
                 prosessFullmektig = prosessFullmektig,
-                kommentar = kommentar,
             )
         sikkerlogg.info { "KlageinstansOversendelse for klagebehandling $behandlingId: $body" }
         val result =
@@ -114,7 +112,6 @@ private data class KlageinstansOversendelse(
     val frist: LocalDate? = null,
     val sakMottattKaTidspunkt: LocalDateTime? = null,
     val ytelse: String = "DAG_DAG",
-    val kommentar: String? = null,
     val hindreAutomatiskSvarbrev: Boolean? = null,
     val saksbehandlerIdentForTildeling: String? = null,
 )
